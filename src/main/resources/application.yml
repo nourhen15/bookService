@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: booking-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/booking_db?createDatabaseIfNotExist=true
+    username: root
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          payment-service:
+            connect-timeout: 5000
+            read-timeout: 10000
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: chibeninourhen@gmail.com
+    password: cdcebbvfincsugku
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+ticket:
+  mail:
+    from-name: "PI Transport"
+    gateway-url: http://localhost:9090
+
+server:
+  port: 8081
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://admin:admin123@localhost:8761/eureka/
+
+# ── Resilience4j Circuit Breaker ────────────────────────────
+# Note: Feign+Resilience4j auto-generates instance names from method signatures
+# (e.g. "PaymentClientpayForBookingUUIDPaymentRequest"), so we use "configs.default"
+# to apply settings globally to all Feign circuit breakers.
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 30s
