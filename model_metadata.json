@@ -1,0 +1,19 @@
+{
+  "features": [
+    "total_bookings",
+    "cancelled_bookings",
+    "cancellation_rate",
+    "hours_until_dep",
+    "ticket_price",
+    "bus_occupancy",
+    "is_new_user"
+  ],
+  "model_type": "XGBoostClassifier",
+  "n_estimators": 300,
+  "auc_roc": 0.6542,
+  "accuracy": 0.64,
+  "cv_auc_mean": 0.6568,
+  "cv_auc_std": 0.0209,
+  "trained_on": 4000,
+  "threshold": 0.5
+}
