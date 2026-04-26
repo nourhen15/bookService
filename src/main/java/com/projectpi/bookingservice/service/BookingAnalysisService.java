@@ -300,7 +300,7 @@ public class BookingAnalysisService {
         if (reasons.isEmpty())
             reasons.add("Bon historique — voyageur fiable");
 
-        reasons.add(String.format("Score XGBoost : %.0f%% (confiance modèle : %s)",
+        reasons.add(String.format("",
                 score * 100, confidence));
 
         return reasons;
